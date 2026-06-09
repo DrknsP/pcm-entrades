@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111418" />
+  <title>PCM Fruits</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <img src="logo.png" alt="PCM Fruits" class="logo" />
+      <h1>PCM Fruits</h1>
+    </header>
+
+    <main>
+      <section id="screen-entry" class="screen active">
+        <div class="card">
+          <h2>Nova entrada de fruita</h2>
+          <form id="entryForm">
+            <input type="hidden" id="editingId" />
+
+            <label>Data i hora</label>
+            <input id="dateTime" type="datetime-local" required />
+
+            <label>Varietat</label>
+            <input id="variety" type="text" placeholder="Exemple: Golden, Gala, Fuji..." autocomplete="off" required />
+
+            <label>Passada</label>
+            <div class="segmented" role="group" aria-label="Passada">
+              <button type="button" data-pass="1a">1a</button>
+              <button type="button" data-pass="2a">2a</button>
+              <button type="button" data-pass="3a">3a</button>
+              <button type="button" data-pass="REBA">REBA</button>
+            </div>
+            <input id="passada" type="hidden" required />
+            <p class="hint">Exemple: 1a, 2a, 3a o REBA</p>
+
+            <label>Kg totals</label>
+            <input id="kg" type="number" min="0" step="0.01" placeholder="Exemple: 1500" required />
+
+            <label>Palots</label>
+            <input id="palots" type="number" min="0" step="1" placeholder="Exemple: 25" required />
+
+            <button class="primary" id="submitBtn" type="submit">Afegir entrada <span>＋</span></button>
+            <button class="danger hidden" id="cancelEdit" type="button">Cancel·lar modificació</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="screen-today" class="screen">
+        <div class="card">
+          <h2>Entrades d'avui</h2>
+          <div class="daybar">
+            <button id="prevDay">‹</button>
+            <strong id="selectedDayLabel"></strong>
+            <button id="nextDay">›</button>
+          </div>
+          <div id="todayList" class="entry-list"></div>
+          <div class="totals-box">
+            <div><span>Kg del dia</span><strong id="dayKg">0 kg</strong></div>
+            <div><span>Palots</span><strong id="dayPalots">0</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-calendar" class="screen">
+        <div class="card">
+          <h2>Calendari d'entrades</h2>
+          <div class="daybar">
+            <button id="prevMonth">‹</button>
+            <strong id="monthLabel"></strong>
+            <button id="nextMonth">›</button>
+          </div>
+          <div class="calendar" id="calendar"></div>
+        </div>
+      </section>
+
+      <section id="screen-table" class="screen">
+        <div class="card wide">
+          <div class="title-row">
+            <h2>Taula d'entrades estil Excel</h2>
+            <button id="exportCsv" class="small">Exportar CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>Hora</th><th>Varietat</th><th>Passada</th><th>Kg totals</th><th>Palots</th><th>Accions</th></tr></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-summary" class="screen">
+        <div class="card wide">
+          <h2>Resum per varietat</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Varietat</th><th>Kg totals</th><th>Palots</th><th>Entrades</th></tr></thead>
+              <tbody id="summaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="active" data-target="entry">＋<span>Entrada</span></button>
+      <button data-target="today">▣<span>Avui</span></button>
+      <button data-target="calendar">▤<span>Calendari</span></button>
+      <button data-target="table">☷<span>Taula</span></button>
+      <button data-target="summary">◉<span>Resum</span></button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
